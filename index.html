@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Systemy liczbowe</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<header>
+    <img src="cyfry.gif" alt="Cyfry szesnastkowe">
+    <h1>Pozycyjne systemy liczbowe</h1>
+</header>
+
+<main>
+    <section class="lewy">
+        <table>
+            <tr>
+                <th>System</th>
+                <th>Podstawa</th>
+                <th>Cyfry</th>
+            </tr>
+            <tr><td>Dwójkowy</td><td>2</td><td>0,1</td></tr>
+            <tr><td>Trójkowy</td><td>3</td><td>0-2</td></tr>
+            <tr><td>Czwórkowy</td><td>4</td><td>0-3</td></tr>
+            <tr><td>Piątkowy</td><td>5</td><td>0-4</td></tr>
+            <tr><td>Ósemkowy</td><td>8</td><td>0-7</td></tr>
+            <tr><td>Dziesiętny</td><td>10</td><td>0-9</td></tr>
+        </table>
+    </section>
+
+    <section class="srodkowy">
+        <input type="number" id="liczba" placeholder="Wpisz liczbę dziesiętną">
+        <button onclick="przelicz()">Przelicz na binarny</button>
+        <p id="wynik">Brak obliczeń</p>
+    </section>
+
+    <section class="prawy">
+        <h2>Słowniczek</h2>
+        <dl>
+            <dt>Binarny</dt>
+            <dd>System liczbowy o podstawie 2.</dd>
+
+            <dt>Dziesiętny</dt>
+            <dd>System liczbowy o podstawie 10.</dd>
+
+            <dt>
+                <a href="https://szesnastkowy_system_liczbowy.pl">
+                    Heksadecymalny
+                </a>
+            </dt>
+            <dd>System liczbowy o podstawie 16.</dd>
+        </dl>
+    </section>
+</main>
+
+<footer>
+    <p>Stronę opracował: <em>000000</em></p>
+</footer>
+
+<script>
+function przelicz() {
+    let liczba = parseInt(document.getElementById("liczba").value);
+
+    if (isNaN(liczba)) {
+        document.getElementById("wynik").innerHTML = "Błędna wartość";
+        return;
+    }
+
+    let wynikBinarny = "";
+
+    while (liczba > 0) {
+        wynikBinarny = (liczba % 2) + wynikBinarny;
+        liczba = Math.floor(liczba / 2);
+    }
+
+  
+    let wynikPodzielony = "";
+    let licznik = 0;
+
+    for (let i = wynikBinarny.length - 1; i >= 0; i--) {
+        wynikPodzielony = wynikBinarny[i] + wynikPodzielony;
+        licznik++;
+
+        if (licznik % 4 === 0 && i !== 0) {
+            wynikPodzielony = " " + wynikPodzielony;
+        }
+    }
+
+    document.getElementById("wynik").innerHTML =
+        wynikPodzielony + "<sub>(2)</sub>";
+}
+</script>
+
+</body>
+</html>
